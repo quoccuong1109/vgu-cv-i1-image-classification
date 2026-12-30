@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I1 Results: Image classification on Fashion-MNIST</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.4rem;text-align:right}th:first-child,td:first-child{text-align:left}
+img{max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1rem}figure{margin:0}
+.todo{background:#fff3cd;border:1px solid #e0c36a;padding:.8rem}</style></head><body>
+<h1>I1: Image classification</h1>
+<p>Computer Vision &amp; Perceptive AI, MCS 2026, Vietnamese-German University. Author: Tran Quoc Cuong (21026027).</p>
+<p>Dataset: Fashion-MNIST. Split: 50,000 train / 10,000 validation / 10,000 test (seed 42). All four models share the same split, seed, batch size (128), optimizer (Adam, lr 1e-3) and 10 epochs. The epoch with the best validation accuracy is kept; the test set is used once.</p>
+<p>Links: <a href="https://github.com/quoccuong1109/vgu-cv-i1-image-classification">Code repository</a> | PDF report: TODO | Video: TODO</p>
+<h2>Test results</h2>
+<table><tr><th>Model</th><th>Parameters</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>F1 on Shirt</th><th>Train time (s, CPU)</th></tr>
+<tr><td>Softmax</td><td>7,850</td><td>0.8390</td><td>0.8377</td><td>0.8390</td><td>0.8357</td><td>0.5426</td><td>52</td></tr>
+<tr><td>MLP</td><td>235,146</td><td>0.8845</td><td>0.8838</td><td>0.8845</td><td>0.8833</td><td>0.6917</td><td>60</td></tr>
+<tr><td>CNN</td><td>468,202</td><td>0.9258</td><td>0.9271</td><td>0.9258</td><td>0.9259</td><td>0.7770</td><td>666</td></tr>
+<tr><td>ViT</td><td>139,018</td><td>0.8742</td><td>0.8735</td><td>0.8742</td><td>0.8727</td><td>0.6656</td><td>627</td></tr>
+</table><p>Precision, recall and F1 are macro averages over the 10 classes.</p>
+<h2>Training curves</h2><img src="img/curves.png" alt="Training loss and validation accuracy">
+<h2>Confusion matrices (test set)</h2><div class="grid"><figure><img src="img/confusion_softmax.png" alt="Confusion matrix Softmax"><figcaption>Softmax</figcaption></figure><figure><img src="img/confusion_mlp.png" alt="Confusion matrix MLP"><figcaption>MLP</figcaption></figure><figure><img src="img/confusion_cnn.png" alt="Confusion matrix CNN"><figcaption>CNN</figcaption></figure><figure><img src="img/confusion_vit.png" alt="Confusion matrix ViT"><figcaption>ViT</figcaption></figure></div>
+<h2>Observations from the data</h2><ul><li><b>Softmax</b>: best validation accuracy 0.8541 at epoch 9; largest error: Shirt predicted as T-shirt (186 images).</li>
+<li><b>MLP</b>: best validation accuracy 0.8928 at epoch 9; largest error: Shirt predicted as T-shirt (158 images).</li>
+<li><b>CNN</b>: best validation accuracy 0.9304 at epoch 8; largest error: T-shirt predicted as Shirt (147 images).</li>
+<li><b>ViT</b>: best validation accuracy 0.8771 at epoch 9; largest error: Shirt predicted as T-shirt (188 images).</li>
+</ul>
+<h2>What the comparison shows</h2>
+<p><b>Softmax and MLP.</b> Flattening the image discards the 2D neighbourhood structure, so Softmax and MLP treat each pixel as an independent input and cannot exploit local patterns. The MLP gains over Softmax (0.8845 vs 0.8390 accuracy) from its hidden layers, but it still learns each pixel position separately.</p>
+<p><b>CNN.</b> The CNN is best (accuracy 0.9258) because its 3&times;3 filters look at local 2D neighbourhoods and share weights across positions, so it detects edges and textures wherever they appear and stacks them into larger shapes.</p>
+<p><b>ViT.</b> The ViT (0.8742) is likely weaker than the CNN because it has no built-in assumption about local structure and must learn it from data; with only 50,000 small images and 10 epochs, it probably has too little data to do so. I did not run an experiment to confirm this (for example, training for more epochs), so this is a hypothesis.</p>
+<p><b>Shirt class.</b> Shirt is the hardest class for every model (F1 of the Shirt class between 0.5426 and 0.7770). It is mostly confused with T-shirt, and also with Pullover and Coat. A likely reason is that at 28&times;28 grayscale the cues that separate these garments, such as collar and sleeve length, span only a few pixels.</p>
+<h2>AI Disclosure Statement</h2>
+<p>I used Claude (Anthropic) in this assignment as follows:</p>
+<ul>
+<li>Claude wrote the code that trains and evaluates the models: the softmax and MLP starter script, and <code>run_all.py</code> (softmax, MLP, CNN, ViT, metrics and confusion matrices).</li>
+<li>Claude explained the code and the concepts to me and helped draft the wording of the explanations in the section "What the comparison shows" (especially the ViT and Shirt paragraphs). It also generated the first draft of this results page from <code>results/metrics.json</code>.</li>
+</ul>
+<p>I ran <code>run_all.py</code> on my own computer, read the code (training loop, CNN, ViT with self-attention), checked the numbers on this page against <code>results/metrics.json</code>, and edited the explanations. The experiment can be rerun from the repository.</p>
+</body></html>

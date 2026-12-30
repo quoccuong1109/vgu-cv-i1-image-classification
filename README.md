@@ -35,4 +35,5 @@ Confusion matrices: `results/confusion_*.png`. All metrics: `results/metrics.jso
 
 ## AI Disclosure Statement
 
-The starter code for the softmax and MLP step was drafted with Claude (Anthropic).
+Claude (Anthropic) wrote the softmax and MLP starter script and `run_all.py` (softmax, MLP, CNN, ViT, metrics, confusion matrices), explained the code to me, and helped draft the wording of the result explanations.
+I ran the code on my own computer, read it, checked the numbers against `results/metrics.json`, and edited the explanations.
