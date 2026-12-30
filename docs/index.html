@@ -7,7 +7,7 @@ img{max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minm
 <h1>I1: Image classification</h1>
 <p>Computer Vision &amp; Perceptive AI, MCS 2026, Vietnamese-German University. Author: Tran Quoc Cuong (21026027).</p>
 <p>Dataset: Fashion-MNIST. Split: 50,000 train / 10,000 validation / 10,000 test (seed 42). All four models share the same split, seed, batch size (128), optimizer (Adam, lr 1e-3) and 10 epochs. The epoch with the best validation accuracy is kept; the test set is used once.</p>
-<p>Links: <a href="https://github.com/quoccuong1109/vgu-cv-i1-image-classification">Code repository</a> | <a href="I1_Report_TranQuocCuong_21026027.pdf">PDF report</a> | Video: TODO</p>
+<p>Links: <a href="https://github.com/quoccuong1109/vgu-cv-i1-image-classification">Code repository</a> | <a href="I1_Report_TranQuocCuong_21026027.pdf">PDF report</a> | <a href="https://youtu.be/hFE5dAEGwUc">Video</a></p>
 <h2>Dataset</h2>
 <p>Fashion-MNIST has 70,000 grayscale images of 28&times;28 pixels in 10 clothing classes: 60,000 official training images and 10,000 official test images, perfectly balanced (6,000 and 1,000 images per class). I split the 60,000 training images into 50,000 for training and 10,000 for validation (seed 42) and keep the official 10,000 test images for the final evaluation. Pixels are scaled to [0, 1] and normalised with mean 0.2860 and standard deviation 0.3530.</p>
 <img src="img/dataset_samples.png" alt="Sample images of Fashion-MNIST">
